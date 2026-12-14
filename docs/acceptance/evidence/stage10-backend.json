@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-14T01:21:08.362111+00:00",
+  "tests": 287,
+  "seconds": 227.796,
+  "result": "passed",
+  "python": "3.13.7",
+  "packages": {
+    "Django": "5.2.20",
+    "djangorestframework": "3.16.1",
+    "django-cors-headers": "4.9.0",
+    "waitress": "3.0.2",
+    "psycopg": "3.3.10"
+  },
+  "checks": {
+    "locked_offline_sync": "passed",
+    "migrations": "passed",
+    "migration_drift": "passed",
+    "django_system_check": "passed",
+    "openapi_validate_fail_on_warn": "passed",
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "static_collection": "passed: 163 assets",
+    "lan_mode_debug_false_system_check": "passed"
+  },
+  "hardware_and_real_clients": "pending: unavailable; no waiver granted",
+  "blank_hardware_template": "rejected as expected"
+}

@@ -1,0 +1,18 @@
+{
+  "operator": "",
+  "measured_at": "",
+  "firmware_version": "",
+  "mobile_version": "",
+  "portal_version": "",
+  "network": "",
+  "evidence_reference": "",
+  "telemetry_display_seconds": [],
+  "topup_display_seconds": [],
+  "calibration_pours": [],
+  "cutoff_trials": [],
+  "manual_power_off": null,
+  "offline_credit_enforcement": null,
+  "reboot_no_duplicate_credit": null,
+  "payment_does_not_clear_safety": null,
+  "low_voltage_dry_enclosure_supervised": null
+}

@@ -1,0 +1,18 @@
+.venv/
+.local/
+.env
+__pycache__/
+*.py[cod]
+.ruff_cache/
+schema.yaml
+media/
+staticfiles/
+node_modules/
+frontend/test-results/
+
+# Generated review evidence and private local test services.
+audit/
+implementation/runtime/
+implementation/*.zip
+frontend/playwright-report/
+*.log

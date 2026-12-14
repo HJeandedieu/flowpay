@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f67">
+  <meta name="description" content="Meet CashWater. A clearer view of your water credit, everyday usage and service — connected in one simple experience.">
+  <title>CashWater — Every drop, a little clearer.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-7 7.5-7 12a7 7 0 0 0 14 0c0-4.5-7-12-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 4 2 4-7"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </defs></svg>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#" aria-label="CashWater home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>cashwater<span class="brand-period">.</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#experience">The experience</a><a href="#our-purpose">Our purpose</a><a href="app.html#/signin">Sign in</a></nav>
+    <a class="button button-header" href="#experience">Explore CashWater <svg><use href="#i-diagonal"/></svg></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#how-it-works">How it works</a><a href="#experience">The experience</a><a href="#our-purpose">Our purpose</a><a href="app.html#/signin">Sign in</a><a href="app.html#/register">Get started ↗</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/hero.webp" alt="Sunlight across a tranquil lake surrounded by green rolling hills" fetchpriority="high" width="1672" height="941">
+      <div class="hero-shade"></div><div class="hero-grain"></div>
+      <div class="hero-topline"><span class="live-dot"></span> A clearer connection to water</div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow">FOR THE EVERYDAY. FOR EVERY DROP.</p>
+        <h1 id="hero-title">Know what’s left.<br>Keep life flowing.</h1>
+        <p class="hero-description">Your water credit, usage and service.<br>Connected. Clear. In your hands.</p>
+        <div class="hero-actions"><a href="app.html#/register" class="button button-light">Get started <svg><use href="#i-diagonal"/></svg></a><a href="#how-it-works" class="text-link">See how it works <span>↓</span></a></div>
+      </div>
+      <div class="hero-insight" aria-label="Illustrative water credit preview"><div class="insight-heading"><span><svg><use href="#i-drop"/></svg> A little peace of mind</span><span class="mini-status"><i></i> Demo</span></div><div class="insight-balance"><span>5.0<span class="balance-unit"> L</span></span><span>water credit<br>remaining</span></div><div class="insight-line"><span></span></div><p>More clarity. One drop at a time.</p></div>
+      <div class="hero-bottom"><span>Simulated payments · Not an official utility service.</span><a href="#how-it-works" aria-label="Scroll to how CashWater works">Scroll to explore <span>↓</span></a></div>
+    </section>
+
+    <section class="intro section-shell" id="how-it-works" aria-labelledby="intro-title">
+      <div class="section-heading reveal"><p class="eyebrow"><span class="section-number">01 /</span> A SIMPLE IDEA</p><div class="heading-columns"><h2 id="intro-title">Water, without<br>the guesswork.</h2><p>Knowing where you stand changes your day. CashWater connects your meter to a simple view of what’s left, what you use and when you need a little more.</p></div></div>
+      <div class="public-journey" aria-label="Getting connected"><span>Register</span><b>→</b><span>Claim your meter</span><b>→</b><span>Utility approval</span><b>→</b><span>Top up</span><b>→</b><span>Measured supply</span></div>
+      <div class="trust-points"><span>✓ Payment never overrides safety locks</span><span>✓ Clear receipts and pending credit</span><span>✓ Installation location only with consent</span></div>
+      <div class="steps">
+        <article class="step reveal"><div class="step-top"><span>01</span><svg><use href="#i-drop"/></svg></div><h3>A little credit.<br> A clear beginning.</h3><p>Choose an amount, see the litres you’ll receive, and purchase water credit for your connected meter.</p><span class="step-foot">BUY WITH CLARITY</span></article>
+        <article class="step reveal"><div class="step-top"><span>02</span><svg><use href="#i-chart"/></svg></div><h3>Your everyday use.<br> In plain sight.</h3><p>See your remaining credit and measured usage in one place, with timestamps that keep the picture honest.</p><span class="step-foot">UNDERSTAND YOUR USAGE</span></article>
+        <article class="step reveal"><div class="step-top"><span>03</span><svg><use href="#i-bell"/></svg></div><h3>A timely heads-up.<br> A simpler next step.</h3><p>Get a low-credit warning, follow service updates, or report a problem without losing track of the details.</p><span class="step-foot">STAY CONNECTED</span></article>
+      </div>
+    </section>
+
+    <section class="experience section-shell" id="experience" aria-labelledby="experience-title">
+      <div class="experience-copy reveal"><p class="eyebrow"><span class="section-number">02 /</span> MADE FOR PEOPLE</p><h2 id="experience-title">Your water.<br>A little clearer.</h2><p class="experience-description" id="audience-description">A simple space for the things that matter. Check your balance, understand your day and top up with confidence.</p>
+        <div class="audience-tabs" role="tablist" aria-label="Explore the CashWater experience"><button id="household-tab" role="tab" aria-selected="true" aria-controls="household-panel" tabindex="0">For households</button><button id="utility-tab" role="tab" aria-selected="false" aria-controls="utility-panel" tabindex="-1">For utilities</button></div>
+        <ul class="experience-benefits" id="benefits"><li><svg><use href="#i-check"/></svg> Applied credit, clearly separated from pending top-ups</li><li><svg><use href="#i-check"/></svg> Usage history that makes sense at a glance</li><li><svg><use href="#i-check"/></svg> Help and service updates, connected to your meter</li></ul>
+        <button class="text-link dark-link" data-open-demo>Take a closer look <svg><use href="#i-diagonal"/></svg></button>
+        <p class="preview-caption">An interactive preview. No account needed.</p>
+      </div>
+      <div class="product-stage reveal">
+        <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+        <div class="product-window">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>cashwater / a clearer everyday</span><span class="window-label">DEMO PREVIEW</span></div>
+          <div class="product-body">
+            <aside class="preview-sidebar" aria-hidden="true"><span class="small-logo">c<span>•</span></span><span class="sidebar-item selected"><svg><use href="#i-grid"/></svg></span><span class="sidebar-item"><svg><use href="#i-chart"/></svg></span><span class="sidebar-item"><svg><use href="#i-bell"/></svg></span><span class="sidebar-avatar">A</span></aside>
+            <div class="preview-panel" id="household-panel" role="tabpanel" aria-labelledby="household-tab">
+              <div class="preview-greeting"><div><p>YOUR EVERYDAY WATER</p><h3>Good morning, Aline <span>↗</span></h3></div><span class="preview-avatar">A</span></div>
+              <div class="meter-heading"><span><i></i> Home meter</span><span>Connected</span></div>
+              <div class="credit-preview"><div><p>Water credit remaining</p><strong>4.5 <span>L</span></strong><span class="supply-status"><i></i> Supply available</span></div><div class="balance-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" cx="50" cy="50" r="42"/></svg><svg class="ring-drop"><use href="#i-drop"/></svg></div></div>
+              <button class="preview-buy" data-open-demo>Buy water <svg><use href="#i-arrow"/></svg></button>
+              <div class="usage-heading"><span>Today’s usage</span><strong>1.2 <span>L</span></strong></div>
+              <div class="usage-chart" role="img" aria-label="Illustrative daily water usage chart"><div class="chart-grid"></div><svg viewBox="0 0 400 100" preserveAspectRatio="none"><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#aacbe3" stop-opacity=".4"/><stop offset="100%" stop-color="#aacbe3" stop-opacity="0"/></linearGradient></defs><path d="M0 90C20 90 30 90 45 81S65 75 80 77S97 30 115 32S140 65 156 57S174 65 190 58S210 50 224 58S246 37 260 44S283 14 300 20S319 45 335 35S363 30 380 14S393 12 400 10V100H0Z" fill="url(#chart-fill)"/><path d="M0 90C20 90 30 90 45 81S65 75 80 77S97 30 115 32S140 65 156 57S174 65 190 58S210 50 224 58S246 37 260 44S283 14 300 20S319 45 335 35S363 30 380 14S393 12 400 10" fill="none" stroke="#467fb3" stroke-width="2.5"/></svg></div><div class="chart-times"><span>06:00</span><span>12:00</span><span>18:00</span></div><div class="preview-footer"><span><svg><use href="#i-shield"/></svg> Clear information. A little peace of mind.</span><span>Updated just now</span></div>
+            </div>
+            <div class="preview-panel" id="utility-panel" role="tabpanel" aria-labelledby="utility-tab" hidden>
+              <div class="preview-greeting"><div><p>UTILITY WORKSPACE</p><h3>A clearer view of your fleet.</h3></div><span class="preview-avatar">U</span></div>
+              <div class="utility-stats"><div><span>Connected meters</span><strong>24</strong><small>Illustrative fleet</small></div><div><span>Needs attention</span><strong>02</strong><small>Service incidents</small></div></div>
+              <div class="utility-map" role="img" aria-label="Illustrative service map with meter markers"><svg viewBox="0 0 420 170" preserveAspectRatio="none"><path d="M-20 90 Q80-30 175 80T440 60M-20 135Q110 5 220 110T440 100M30-20Q150 80 125 190M260-20Q190 90 360 190M-20 20Q210 170 440 15"/><path class="map-water" d="M-10 160Q100 30 230 100T440 170"/></svg><span class="map-pin p1"></span><span class="map-pin p2"></span><span class="map-pin p3 warning"></span><span class="map-pin p4"></span><span class="map-badge">Service area · Demo</span></div>
+              <div class="utility-ticket"><span class="ticket-dot"></span><div><strong>No-flow report</strong><span>CW-0003 · Technician assigned</span></div><span class="ticket-tag">In progress</span></div><button class="preview-buy" data-open-demo>Explore the connected journey <svg><use href="#i-arrow"/></svg></button><div class="preview-footer"><span>Sample records for illustration</span><span>Branch-scoped access</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-note"><span><svg><use href="#i-check"/></svg></span><div><strong>A top-up you can follow.</strong><p>From payment to device confirmation.</p></div></div>
+      </div>
+    </section>
+
+    <section class="purpose section-shell" id="our-purpose" aria-labelledby="purpose-title">
+      <div class="purpose-art reveal" aria-hidden="true"><div class="water-disc"><div class="water-rings"><i></i><i></i><i></i><i></i></div><svg class="purpose-drop" viewBox="0 0 120 160"><path d="M60 4C48 28 10 70 10 103a50 50 0 0 0 100 0C110 70 72 28 60 4Z"/><path class="drop-glint" d="M30 99c-1 22 12 34 28 35"/></svg></div><span class="art-caption">SMALL CONNECTIONS. EVERYDAY POSSIBILITIES.</span></div>
+      <div class="purpose-copy reveal"><p class="eyebrow"><span class="section-number">03 /</span> OUR PURPOSE</p><h2>Behind every drop,<br>there’s a day to live.</h2><p>Cooking a meal. Starting the morning. Caring for a home. Water is part of the ordinary moments that matter most.</p><p>We’re building CashWater to make that everyday connection easier to understand — bringing households, meters and service teams into the same conversation.</p><a class="text-link dark-link" href="#questions">Get to know CashWater <svg><use href="#i-diagonal"/></svg></a></div>
+    </section>
+
+    <section class="roles-overview section-shell"><p class="eyebrow">ONE CONNECTED EXPERIENCE</p><h2>The right view.<br>For every role.</h2><div class="role-cards"><a href="app.html#/signin"><strong>Households</strong><p>Applied credit, measured usage and help for your meter.</p><span>Customer workspace ↗</span></a><a href="app.html#/signin"><strong>Utility teams</strong><p>Branch-scoped operations for operators. Global configuration for administrators.</p><span>Utility portal ↗</span></a><a href="app.html#/signin"><strong>Technicians</strong><p>Assigned jobs, work evidence and repair completion awaiting utility verification.</p><span>Assigned work ↗</span></a></div><p class="prototype-note">School prototype · Simulated payments · Not an official utility service or a certification of drinking-water quality. Local cutoff and offline recovery require real firmware acceptance.</p></section>
+    <section class="questions section-shell" id="questions" aria-labelledby="questions-title"><div class="reveal"><p class="eyebrow"><span class="section-number">04 /</span> A FEW THINGS TO KNOW</p><h2 id="questions-title">A little more clarity.</h2></div><div class="faq-list reveal">
+      <details><summary>What is CashWater?<span>+</span></summary><p>CashWater is a prepaid water prototype that connects a water meter, a customer experience and a utility workspace. It brings applied credit, measured usage and service information into one connected system.</p></details>
+      <details><summary>How does a water top-up work?<span>+</span></summary><p>You choose an amount and review the litres at the current tariff. After payment is verified, credit remains pending until the connected device confirms it has been applied. A successful payment alone does not mean the meter has received the credit.</p></details>
+      <details><summary>What happens if the meter goes offline?<span>+</span></summary><p>The intended device behavior is to enforce its last applied credit locally and sync queued readings when it reconnects. The application shows the last update so an old reading is not mistaken for a live one. Physical firmware recovery is still awaiting integration testing.</p></details>
+      <details><summary>Can I use CashWater today?<span>+</span></summary><p>You can explore this interactive preview today. CashWater is currently a school prototype: the backend and simulator are implemented, while real firmware, mobile and portal integration and physical acceptance testing remain pending. Payments in the demonstration are simulated.</p></details>
+    </div></section>
+
+    <section class="closing section-shell"><div class="closing-text reveal"><p class="eyebrow">A CLEARER EVERYDAY STARTS HERE.</p><h2>Every drop.<br>A little clearer.</h2><button class="button button-light" data-open-demo>Experience CashWater <svg><use href="#i-diagonal"/></svg></button></div><div class="closing-ripple" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="closing-caption">Built around water. Designed around you.</span></section>
+  </main>
+  <footer class="site-footer section-shell"><div class="footer-top"><a class="brand" href="#" aria-label="CashWater home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>cashwater<span class="brand-period">.</span></a><p>A clearer connection to everyday water.</p><a href="#main">Back to top ↑</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> CashWater. A school prototype.</span><span>Illustrative imagery · Simulated product previews</span><button data-open-info>About this preview <svg><use href="#i-diagonal"/></svg></button></div></footer>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title"><button class="dialog-close" data-close-dialog aria-label="Close preview">×</button><p class="eyebrow">THE CASHWATER EXPERIENCE</p><h2 id="demo-title">A top-up,<br>made clear.</h2><p class="dialog-intro">Follow a simulated purchase from payment to your meter. No real money or device is involved.</p><div class="demo-balance"><span>Applied water credit</span><strong id="demo-balance">4.5 <span>L</span></strong><span id="demo-supply">Supply available</span></div><div class="demo-progress" aria-label="Top-up progress"><span class="current" data-demo-step="0">01 · Preview</span><span data-demo-step="1">02 · Payment</span><span data-demo-step="2">03 · Applied</span></div><div id="demo-message" class="demo-message" aria-live="polite">500 RWF at an illustrative tariff of 100 RWF/L adds 5.0 L. Applied credit stays separate from a pending top-up.</div><button class="button demo-primary" id="demo-next">Simulate a 500 RWF payment <svg><use href="#i-arrow"/></svg></button><button class="demo-reset" id="demo-reset" hidden>Start again</button><p class="demo-note"><svg><use href="#i-shield"/></svg> A top-up never clears a safety lock or utility hold.</p></dialog>
+  <dialog id="info-dialog" aria-labelledby="info-title"><button class="dialog-close" data-close-dialog aria-label="Close information">×</button><p class="eyebrow">ABOUT THIS PREVIEW</p><h2 id="info-title">An idea,<br>taking shape.</h2><p>This is the public CashWater concept website. Product panels contain illustrative data and the top-up interaction runs only in this browser. No account, purchase or service request is created.</p><p>The backend is implemented and the web workspace is available for local review. Real firmware, mobile integration, trusted LAN HTTPS and physical measurements remain separate acceptance steps.</p><p>The landscape is AI-generated illustrative imagery and does not claim to depict a specific installation or service area.</p></dialog>
+</body>
+</html>

@@ -1,0 +1,40 @@
+const {chromium}=require('@playwright/test');
+const {spawn}=require('node:child_process');
+const {once}=require('node:events');
+const {mkdir,writeFile}=require('node:fs/promises');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+(async()=>{
+ const root=path.resolve(__dirname,'..'),output=path.resolve(root,'../.local/workspace-checks');await mkdir(output,{recursive:true});
+ const server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:'0'},windowsHide:true});let browser;
+ try{
+  const [chunk]=await once(server.stdout,'data'),base=chunk.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const goto=async route=>{await page.goto(base+'/app.html?check='+Date.now()+'#'+route);await page.waitForTimeout(1000)};
+  const fill=async(name,value)=>page.locator(`form [name="${name}"]`).fill(value);
+  const submit=async name=>{await page.locator(`[data-form="${name}"] button[type="submit"]`).click();await page.waitForTimeout(1000)};
+  const demo=async role=>{await goto('/signin');await page.locator(`[data-action="demo-login"][data-role="${role}"]`).click();await page.waitForTimeout(1300)};
+  const logout=async()=>{await page.locator('[data-action="logout"]').click();await page.waitForTimeout(300)};
+  await goto('/register');const testPhone='0789000001',password='Test-water-only-7849';await fill('display_name','Test Household');await fill('phone',testPhone);await fill('password',password);await fill('confirm',password);await page.locator('[name="consent"]').check();await submit('register');assert.match(page.url(),/verify/);
+  await fill('code','123456');await submit('verify');assert.match(page.url(),/signin/);
+  await goto('/register');await fill('display_name','Duplicate test');await fill('phone','+250789000001');await fill('password',password);await fill('confirm',password);await page.locator('[name="consent"]').check();await submit('register');assert.match(await page.locator('.form-error').innerText(),/already exists/);
+  await goto('/signin');await fill('phone',testPhone);await fill('password',password);await submit('signin');await page.waitForURL('**#/claim');
+  await fill('meter_id','CW-1004');await fill('claim_code','CW-DEMO-CLAIM');await fill('address','Test installation');for(const n of ['district','sector','cell','village'])await fill(n,'Test '+n);await page.locator('[name="location_consent"]').check();await fill('latitude','-1.951000');await fill('longitude','30.112000');await page.locator('[name="pin_confirmed"]').check();await submit('claim');await page.waitForURL(/#\/claims\//);const claimRoute=page.url().split('#')[1];await page.locator('#content h1').waitFor();assert.match(await page.locator('#content').innerText(),/Waiting for the utility decision/);await logout();
+  await demo('administrator');await goto(claimRoute);await fill('reason','Reviewed identity and consented installation pin.');await submit('claim-decision');assert.match(await page.locator('#content').innerText(),/Approved/);await logout();
+  await goto('/signin');await fill('phone',testPhone);await fill('password',password);await submit('signin');await page.waitForTimeout(800);assert.match(await page.locator('.balance-card').innerText(),/Unknown/);
+  await page.locator('.simulator summary').click();await page.locator('[data-kind="device:online"]').click();await page.waitForTimeout(1100);
+  await goto('/buy');await fill('amount_rwf','500');await submit('preview');await page.locator('[data-action="purchase"]').dblclick();await page.waitForURL(/#\/payments\//);await page.waitForTimeout(700);const paymentRoute=page.url().split('#')[1];await page.locator('.simulator summary').click();await page.locator('[data-kind="payment:success"]').click();await page.waitForTimeout(700);assert.match(await page.locator('h1').innerText(),/Credit pending/);await page.reload();await page.waitForTimeout(900);assert.match(await page.locator('h1').innerText(),/Credit pending/);await page.locator('.simulator summary').click();await page.locator('[data-kind="payment:ack"]').click();await page.waitForTimeout(800);assert.match(await page.locator('h1').innerText(),/Credit applied/);
+  await goto('/payments');assert.equal(await page.locator('tbody tr').count(),1,'Double submit must create one payment');
+  await goto('/customer');assert.match(await page.locator('.balance-card').innerText(),/5 L/);await page.locator('.simulator summary').click();await page.locator('[data-kind="device:safety"]').click();await page.waitForTimeout(900);assert.match(await page.locator('#content').innerText(),/purchase will not clear/);
+  await goto('/reports/new');await fill('description','There is a water supply problem at my test meter.');await submit('report');await page.waitForURL(/#\/incidents\//);assert.match(await page.locator('.resolution-steps').innerText(),/Utility verification/);await logout();
+  await demo('operator');await goto('/staff');assert.match(await page.locator('#content').innerText(),/403/);await goto('/meters/CW-2001');await page.waitForTimeout(600);assert.match(await page.locator('#content').innerText(),/not available/);await goto('/portal');await page.screenshot({path:path.join(output,'operator.png'),fullPage:true});await logout();
+  await demo('technician');await page.locator('tbody a').first().click();await page.waitForTimeout(650);await fill('reason','Accept this assigned inspection and repair job.');await submit('incident-action');await fill('reason','Begin inspection of the assigned meter safely.');await submit('incident-action');await fill('reason','Repair completed with the required work evidence.');await submit('incident-action');assert.match(await page.locator('[data-form="incident-action"] .form-error').innerText(),/evidence/);await fill('notes','Inspected the flow sensor and replaced the faulty connection.');await submit('evidence');await fill('reason','Repair completed with inspected flow sensor evidence.');await submit('incident-action');assert.match(await page.locator('#content').innerText(),/awaiting utility verification/);await logout();
+  await demo('customer');await goto('/customer');await page.screenshot({path:path.join(output,'customer-desktop.png'),fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(output,'customer-mobile.png'),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.evaluate(()=>sessionStorage.setItem('cw-failure','403'));await goto('/usage');assert.match(await page.locator('#content').innerText(),/restricted/);
+  await page.evaluate(()=>sessionStorage.setItem('cw-failure','429'));await goto('/usage');assert.match(await page.locator('#content').innerText(),/Please wait/);
+  await page.evaluate(()=>sessionStorage.setItem('cw-failure','0'));await goto('/usage');assert.match(await page.locator('#content').innerText(),/Unable to load/);
+  await context.setOffline(true);await page.waitForTimeout(100);assert.equal(await page.locator('#offline-banner').isVisible(),true);await context.setOffline(false);
+  await page.waitForTimeout(300);assert.deepEqual(errors,[]);
+  await writeFile(path.join(output,'results.json'),JSON.stringify({passed:true,checks:['normalized duplicate phone','register/OTP/login','consented installation claim','utility approval','unknown is not zero','backend-shaped purchase preview','double submission protection','payment persistence and pending/applied distinction','safety restriction retained','customer report','operator branch and admin URL denials','technician evidence and separate verification','mobile layout','403/429/network/offline states']},null,2));console.log('Workspace functional checks passed. Screenshots: .local/workspace-checks');
+ }finally{if(browser)await browser.close();server.kill()}
+})().catch(e=>{console.error(e);process.exitCode=1});

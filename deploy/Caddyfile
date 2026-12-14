@@ -1,0 +1,19 @@
+{
+    # Disable automatic local-machine trust installation; trust clients explicitly.
+    skip_install_trust
+    auto_https disable_redirects
+}
+
+https://{$CASHWATER_LAN_HOST}:8443 {
+    tls internal
+    handle /static/* {
+        root * "{$CASHWATER_STATIC_ROOT}"
+        uri strip_prefix /static
+        file_server
+    }
+    handle {
+        reverse_proxy 127.0.0.1:{$CASHWATER_API_PORT:8000} {
+            header_up X-Forwarded-Proto https
+        }
+    }
+}

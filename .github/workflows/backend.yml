@@ -1,0 +1,34 @@
+name: Backend checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: cashwater
+          POSTGRES_USER: cashwater
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cashwater" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-only-secret-not-for-deployment
+      DJANGO_DEBUG: "True"
+      DATABASE_URL: postgresql://cashwater:ci-only-password@127.0.0.1:5432/cashwater
+      DB_SSL_REQUIRE: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run python backend/manage.py check
+      - run: uv run python backend/manage.py makemigrations --check --dry-run
+      - run: uv run python backend/manage.py migrate --noinput
+      - run: uv run python backend/manage.py spectacular --validate --fail-on-warn --file schema.yaml
+      - run: uv run python backend/manage.py test tests --noinput
