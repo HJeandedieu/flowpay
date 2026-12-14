@@ -1,0 +1,52 @@
+@font-face  {
+  font-family:Inter;
+  src:url('assets/inter-latin.woff2') format('woff2');
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap
+}
+:root  {
+  color-scheme:light;
+  --font-sans:Inter,Arial,sans-serif;
+  --canvas:#F4F8FA;
+  --surface:#FFFFFF;
+  --surface-alt:#EDF4F7;
+  --brand:#0A6C86;
+  --brand-hover:#08576C;
+  --brand-deep:#1E5F74;
+  --aqua:#2FA7C4;
+  --brand-soft:#DDF2F8;
+  --ink:#112531;
+  --muted:#5F7380;
+  --muted-on-alt:#526976;
+  --border:#D8E4EA;
+  --border-strong:#7C929F;
+  --success:#1F8A5B;
+  --success-text:#176344;
+  --success-soft:#E8F5EE;
+  --warning:#C4871A;
+  --warning-text:#875708;
+  --warning-soft:#FFF5E1;
+  --danger:#C13B32;
+  --danger-soft:#FCEEEB;
+  --info:#3A88B5;
+  --info-text:#245E80;
+  --on-brand:#FFFFFF;
+  --shadow:0 3px 14px rgb(17 37 49 / 4%);
+  --overlay:rgb(17 37 49 / 42%);
+  --s1:4px;
+  --s2:8px;
+  --s3:12px;
+  --s4:16px;
+  --s5:20px;
+  --s6:24px;
+  --s8:32px;
+  --s10:40px;
+  --radius:16px;
+  --control-radius:10px;
+  --navy:var(--brand);
+  --blue:var(--brand);
+  --paper:var(--canvas);
+  --wash:var(--surface-alt);
+  --line:var(--border);
+}

@@ -1,12 +1,13 @@
 {
-  "name": "cashwater-public-landing",
+  "name": "flowpay-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "CashWater public showcase and role-based prototype workspace.",
+  "description": "FlowPay public showcase and local API-connected customer, utility and technician workspace.",
   "scripts": {
     "dev": "node server.mjs",
     "test": "node tests/verify.cjs && node tests/workspace.cjs",
-    "test:live": "..\\.venv\\Scripts\\python.exe ..\\scripts\\verify_frontend.py"
+    "test:live": "..\\.venv\\Scripts\\python.exe ..\\scripts\\verify_frontend.py",
+    "test:task1": "..\\.venv\\Scripts\\python.exe ..\\scripts\\verify_frontend_task1.py"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0"

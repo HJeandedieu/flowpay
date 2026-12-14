@@ -1,0 +1,14 @@
+{
+  "isolated_cluster": true,
+  "unmodified_simulator": true,
+  "normal_saves": 250,
+  "natural_error": null,
+  "controlled_destination_handle_without_delete_sharing": {
+    "type": "PermissionError",
+    "winerror": 5
+  },
+  "save_and_checksum_reload_after_handle_close": "PASS",
+  "original_regression_exit": 0,
+  "historical_lock_owner": "UNKNOWN; controlled reproduction is not proof of its identity",
+  "recommendation": "Identify the actual holder; preserve single-writer locking and durable-before-ACK. Consider only a separately reviewed bounded retry for confirmed transient replace sharing failures."
+}

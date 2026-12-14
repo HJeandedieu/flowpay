@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "Fresh defaults use real API; stale fixture sessions/preferences cannot masquerade as API auth",
+      "status": "PASS"
+    },
+    {
+      "name": "Real phone registration/OTP/claim baseline; role remains customer",
+      "status": "PASS"
+    },
+    {
+      "name": "Operator real approval and customer activation",
+      "status": "PASS"
+    },
+    {
+      "name": "Backend test purchase preview/pending/success and duplicate callback protection",
+      "status": "PASS"
+    },
+    {
+      "name": "Absolute pagination links and private attachment URLs work through the API proxy",
+      "status": "PASS"
+    },
+    {
+      "name": "Role-aware navigation and actual authorization remain enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-account and per-role API negatives are enforced by Django",
+      "status": "PASS"
+    },
+    {
+      "name": "API unavailable gives actionable retry/settings, never local fixture fallback, and recovers",
+      "status": "PASS"
+    },
+    {
+      "name": "Preserve valid live API preferences, invalidate sessions across API environments",
+      "status": "PASS"
+    },
+    {
+      "name": "Explicitly enabled isolated fixtures stay labelled and cannot authenticate API sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "Visible branding, public/auth/role titles and mobile layout are FlowPay",
+      "status": "PASS"
+    },
+    {
+      "name": "No application page errors",
+      "status": "PASS"
+    }
+  ],
+  "blockers": [],
+  "errors": [],
+  "screenshots": 15,
+  "backend_changed": false,
+  "framework_changed": false
+}

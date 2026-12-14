@@ -1,0 +1,14 @@
+{
+  "pass": 7,
+  "fail": 0,
+  "checks": [
+    "Required hero and disclosure",
+    "CTA and section destinations",
+    "Actual local screenshot asset",
+    "Mobile menu and Escape",
+    "320–1920px overflow",
+    "No external requests or browser errors",
+    "Secrets inaccessible"
+  ],
+  "errors": []
+}

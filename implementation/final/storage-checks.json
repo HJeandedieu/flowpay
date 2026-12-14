@@ -1,0 +1,14 @@
+{
+  "scope": "Real Chrome module tests with synthetic storage identities; no API mutation or operational mock data",
+  "pass": 6,
+  "fail": 0,
+  "checks": [
+    "User/API isolation",
+    "Exact pending key retained",
+    "Seven-day payload expiry retains blocking reference",
+    "Storage denied prevents sending",
+    "Corrupt record blocks another purchase",
+    "Pre-Task-3 key without payload blocks a new purchase"
+  ],
+  "payment_posts": 0
+}

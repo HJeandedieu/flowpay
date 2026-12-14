@@ -1,0 +1,48 @@
+{
+  "baseline": "local pre-final checkpoint; never GitHub",
+  "changed_existing": [
+    "frontend/app.js",
+    "frontend/index.html",
+    "frontend/styles.css",
+    "frontend/workspace.css",
+    "frontend/assets/README.md",
+    "frontend/tests/verify.cjs",
+    "frontend/workspace/main.js",
+    "frontend/workspace/overview.js",
+    "frontend/workspace/pages.js",
+    "frontend/workspace/ui.js",
+    "scripts/verify_frontend_task1.py",
+    "AGENTS.md",
+    ".gitignore"
+  ],
+  "new_source": [
+    "frontend/workspace/meter-summary.js",
+    "frontend/assets/flowpay-utility.png",
+    "frontend/tests/final.cjs",
+    "scripts/verify_frontend_final.py"
+  ],
+  "protected_files_checked": 185,
+  "backend_firmware_contracts_unchanged": true,
+  "dependencies_unchanged": true,
+  "javascript_syntax": "PASS",
+  "tracked_source_changed": true,
+  "final_source_hashes": {
+    "frontend/app.js": "c3bd759cee830048b1d908f0688fe4cbec0728f6a75e6ccba5b0d2cdc78b6516",
+    "frontend/index.html": "ba833be72927e771d6251653de26558d4ceafa2586109322eefad9f749bbcb6e",
+    "frontend/styles.css": "fd870c83b43fcee2abd682d6ce2ac63842bc6703e173cd1656eb063ea6bf192d",
+    "frontend/workspace.css": "a8d285ce353b0fe1452444cc77c0b6508678d8daadf91ead6ead6d103c193bc7",
+    "frontend/assets/README.md": "3691b27200efeadf3bfe4d26cea7ca5716b1d93b6d9b09316759c8191897af4f",
+    "frontend/tests/verify.cjs": "953750cd82b778ee031569d980cbccefcdb3008db1a919eeda94cf5491b5d94b",
+    "frontend/workspace/main.js": "f01032ae4051674f1b963ffd7254f3470eb6fd108495cc075c583595f2892761",
+    "frontend/workspace/overview.js": "03c938ff0db3a0231eba76e2cd39da7d97ae3558f95fc76a8c5a7f685d94bbcd",
+    "frontend/workspace/pages.js": "4c402f97b39cc3af89d2c1b32a548604b74272d7e9c082e2c8cb1460b5320543",
+    "frontend/workspace/ui.js": "3529253a44b57282761f04ea8ef4a725f6efb932e1dfae997849047b4a052f15",
+    "scripts/verify_frontend_task1.py": "77da8f240abcdd1df726ad51dc3e7c355bcab7a9e566dd59537d3a8432e97246",
+    "AGENTS.md": "633e8ab237ab1d35740390afb587407aca5c726b7854e84da9b3776d315c90e2",
+    ".gitignore": "1f395cf5fd1896014105c0a1ecedd956a72063098b37ee6715316accb38f6d05",
+    "frontend/workspace/meter-summary.js": "2c3b76355075af9a5fdb41d552ea983e0895be83f2c9b80796cedbbceb4600f2",
+    "frontend/assets/flowpay-utility.png": "04586478908ba6430e7e96a678559d1bc86bde8f8eb2b25ce21606ef5f101d53",
+    "frontend/tests/final.cjs": "4097d6574e37ca67b63871aa1562fce0ed59040b20f5aa6890e137dd1fb801d5",
+    "scripts/verify_frontend_final.py": "909819ae3fccf51d87da4059de00ae87ddc6bc11482dafdc4dad9ddd7375dc3f"
+  }
+}

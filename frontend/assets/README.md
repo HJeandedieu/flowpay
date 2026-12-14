@@ -9,7 +9,7 @@
 ## Final image-generation prompt
 
 Create a photorealistic cinematic editorial landscape photograph for the hero background
-of CashWater, a premium Rwandan water technology website. Wide landscape 16:9 composition.
+of FlowPay, a premium Rwandan water technology website. Wide landscape 16:9 composition.
 A tranquil expansive freshwater lake in the foreground with subtle ripples and reflective
 deep teal water, surrounded by lush green rolling East African hills with a few tiny
 distant rural buildings naturally integrated into hillsides, soft distant layers of mist,
@@ -21,3 +21,5 @@ photographic realism, sophisticated rich forest green and warm natural tones, be
 soft light, restrained saturation, extremely high quality landscape photography. No people,
 no futuristic buildings, no text, no logos, no UI, no watermarks. This is an illustrative
 landscape, not a specific claimed location.
+
+`flowpay-utility.png`: actual FlowPay local software-demo capture with synthetic data, produced by the final isolated acceptance harness. No third-party product mockup or operational live data.

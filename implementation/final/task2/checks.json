@@ -1,0 +1,39 @@
+{
+  "tests": [
+    {
+      "name": "Real before/after priority screen captures",
+      "result": "PASS"
+    },
+    {
+      "name": "KPI values and categories match authoritative metrics; no fabricated trend",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual backend change appears without navigation or duplicate poll",
+      "result": "PASS"
+    },
+    {
+      "name": "Filters, focus, scroll and dirty values survive scheduled refresh",
+      "result": "PASS"
+    },
+    {
+      "name": "Table sorting/inner scroll survive polls and incident queue reflects real new records",
+      "result": "PASS"
+    },
+    {
+      "name": "Polling has no overlapping metric requests; visibility controller pauses and resumes",
+      "result": "PASS"
+    },
+    {
+      "name": "Loading, empty, error and browser-offline screenshots",
+      "result": "PASS"
+    },
+    {
+      "name": "Keyboard, menu, meaningful local assets and typography",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "screenshots": 11,
+  "phase": "after"
+}

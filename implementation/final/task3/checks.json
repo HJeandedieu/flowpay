@@ -1,0 +1,50 @@
+{
+  "tests": [
+    {
+      "name": "Pending approval has onboarding navigation, no active-meter tabs",
+      "result": "PASS"
+    },
+    {
+      "name": "Active zero-credit overview and five customer tabs show actual evidence",
+      "result": "PASS"
+    },
+    {
+      "name": "Purchase validation and backend quote; duplicate submit remains guarded",
+      "result": "PASS"
+    },
+    {
+      "name": "Dropped create response, changed amount, reload and same-key recovery create one payment",
+      "result": "PASS"
+    },
+    {
+      "name": "Successful payment, pending credit and applied credit remain separate; replay creates one grant",
+      "result": "PASS"
+    },
+    {
+      "name": "Failed payment is distinct from pending and successful",
+      "result": "PASS"
+    },
+    {
+      "name": "Usage history, account, notifications and incident progress work on phone",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual offline meter hides stale physical feedback and current flow",
+      "result": "PASS"
+    },
+    {
+      "name": "Customer loading, empty, service-error, keyboard and interrupted-before-send recovery",
+      "result": "PASS"
+    },
+    {
+      "name": "Malformed success response retains the attempt and recovers without a duplicate",
+      "result": "PASS"
+    },
+    {
+      "name": "Structured backend errors, safe service errors and no console page errors",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "screenshots": 25
+}

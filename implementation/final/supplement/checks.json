@@ -1,0 +1,14 @@
+{
+  "tests": [
+    {
+      "name": "Multiple-meter selection, deep links and month history stay usable",
+      "result": "PASS"
+    },
+    {
+      "name": "Real technician evidence rejection is actionable; completion and customer progress remain intact",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "screenshots": 4
+}

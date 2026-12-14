@@ -1,6 +1,8 @@
-# CashWater backend
+# FlowPay backend
 
-Shared Django REST Framework/PostgreSQL backend for the CashWater prototype. Stages 1–9 provide authentication, installations, telemetry/status, versioned demo tariffs, mock payments, immutable financial records, sequenced credit delivery, device acknowledgements, supply commands, utility holds, reconciliation, customer summaries, calendar history, persistent in-app notifications, fault detection and scoped incident/technician workflows. The persistent simulator exercises offline consumption and recovery. See [the implementation plan](BACKEND_IMPLEMENTATION_PLAN.md).
+Current team entry point: [Mobile integration handoff](docs/MOBILE_HANDOFF.md). Includes completed web work, API rules, local demo setup and known blockers.
+
+Shared Django REST Framework/PostgreSQL backend for the FlowPay prototype. Stages 1–9 provide authentication, installations, telemetry/status, versioned demo tariffs, mock payments, immutable financial records, sequenced credit delivery, device acknowledgements, supply commands, utility holds, reconciliation, customer summaries, calendar history, persistent in-app notifications, fault detection and scoped incident/technician workflows. The persistent simulator exercises offline consumption and recovery. See [the implementation plan](BACKEND_IMPLEMENTATION_PLAN.md).
 
 ## Prerequisites
 
@@ -263,9 +265,13 @@ The ESP, mobile app and portal were unavailable, so actual client integration, t
 LAN TLS and physical calibration/cutoff/power-off acceptance remain pending. Simulator
 results do not close those release gates. The linked runbook provides the exact next steps.
 
-## Public CashWater showcase
+## Public FlowPay showcase
 
 The public landing page lives in [frontend](frontend/README.md). It runs independently
 of the API/database and uses local image/font assets. From `frontend`, run `npm run dev`
 and open the printed localhost URL. `npm test` checks desktop/mobile layouts and the
 local-only product demo with installed Chrome. Authenticated dashboards remain separate.
+
+## Local frontend
+
+The vanilla FlowPay frontend now uses the real Django API by default. See [the Task 1 local runbook](implementation/demo-runbook.md) for Windows startup/check/stop commands, isolated acceptance checks and known simulator limitations. GitHub is an optional private source backup; no local command requires Git or GitHub.

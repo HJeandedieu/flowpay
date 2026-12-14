@@ -10,8 +10,24 @@ export const rows = v => Array.isArray(v) ? v : v?.results ?? [];
 export const query = params => {const q=new URLSearchParams();Object.entries(params).forEach(([k,v])=>{if(v!==''&&v!==undefined&&v!==null)q.set(k,v)});return q.toString()?'?'+q:'';};
 export const home = role => role==='customer' ? '/customer' : role==='technician' ? '/jobs' : '/portal';
 export class ApiError extends Error {constructor(status,message,details={},retryAfter=0){super(message);this.status=status;this.details=details;this.retryAfter=retryAfter;}}
-export const config = () => {try{return {...window.CASHWATER_CONFIG,...JSON.parse(localStorage.getItem('cw-config')||'{}')}}catch{return window.CASHWATER_CONFIG}};
-export const session = {get(){try{return JSON.parse(sessionStorage.getItem('cw-session')||'null')}catch{return null}},set(s){sessionStorage.setItem('cw-session',JSON.stringify(s));},clear(){sessionStorage.removeItem('cw-session');sessionStorage.removeItem('cw-meter');Object.keys(sessionStorage).filter(k=>k.startsWith('cw-attempt:')).forEach(k=>sessionStorage.removeItem(k));}};
+export const config = () => {
+ const base={...window.CASHWATER_CONFIG,mode:'live'};
+ try {
+  const saved=JSON.parse(localStorage.getItem('cw-config')||'null');
+  if(base.allowFixtureMode===true&&saved?.mode==='mock')return {...base,mode:'mock'};
+  if(saved?.mode==='live'&&saved.apiBaseUrl){
+   const url=new URL(saved.apiBaseUrl);
+   if(!url.username&&!url.password&&!url.search&&!url.hash&&url.pathname.endsWith('/api/v1/')&&(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(url.hostname)))base.apiBaseUrl=url.href;
+  }
+ }catch{}
+ return base;
+};
+const sessionContext=()=>{const c=config();return c.mode==='mock'?'fixture:v1':'api:'+new URL(c.apiBaseUrl,window.location.origin).href;};
+export const session = {
+ get(){try{const saved=JSON.parse(sessionStorage.getItem('cw-session')||'null');if(!saved)return null;if(saved._context!==sessionContext()||(config().mode==='live'&&saved.mock_version!==undefined)){this.clear();return null}return saved}catch{this.clear();return null}},
+ set(s){sessionStorage.setItem('cw-session',JSON.stringify({...s,_context:sessionContext()}));},
+ clear(){sessionStorage.removeItem('cw-session');sessionStorage.removeItem('cw-meter');sessionStorage.removeItem('cw-challenge');Object.keys(sessionStorage).filter(k=>k.startsWith('cw-attempt:')).forEach(k=>sessionStorage.removeItem(k));}
+};
 export function attempt(key){let v=sessionStorage.getItem('cw-attempt:'+key);if(!v){v=uid();sessionStorage.setItem('cw-attempt:'+key,v)}return v;}
 export function finishAttempt(key){sessionStorage.removeItem('cw-attempt:'+key)}
 export const paths={me:'auth/me/',login:'auth/login/',register:'auth/register/',otp:'auth/otp/request/',verify:'auth/otp/verify/',reset:'auth/password/reset/',refresh:'auth/refresh/',logout:'auth/logout/',meters:'meters/',claims:'claims/',claim:'devices/claim/',preview:'payments/preview/',purchase:'payments/mock/',payments:'payments/',incidents:'incidents/',reports:'incidents/reports/',notifications:'notifications/',unread:'notifications/unread-count/',metrics:'portal/metrics/',registry:'portal/meters/',map:'portal/map/',audit:'portal/audit/',branches:'portal/branches/',grants:'portal/grants/',exceptions:'portal/payment-exceptions/',callbacks:'billing/callbacks/',tariffs:'tariffs/',alerts:'portal/alert-policies/',rules:'incidents/rules/',technicians:'incidents/technicians/',provision:'devices/provision/'};

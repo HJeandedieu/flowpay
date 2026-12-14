@@ -1,4 +1,4 @@
-# CashWater frontend handoff
+# FlowPay frontend handoff
 
 Read this alongside the SRS. The backend serves both mobile and portal through
 `/api/v1/`. Use the API contracts for exact payloads and implemented behavior.

@@ -1,0 +1,229 @@
+[
+  {
+    "path": "screenshots/verification-390x844.png",
+    "route": "#/verify",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "simulated OTP; no SMS",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/installation-approval-1366x768.png",
+    "route": "#/claims/a78b9116-becc-4c2a-b7b3-b6bc82e16ace",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/installation-coordinate-view-1366x768.png",
+    "route": "#/map",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/customer-water-overview-390x844.png",
+    "route": "#/customer",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/meter-details-active-1366x768.png",
+    "route": "#/meters/CW-9001",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/incident-queue-1366x768.png",
+    "route": "#/incidents",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/technician-worklist-1366x768.png",
+    "route": "#/jobs",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/technician-repair-complete-1366x768.png",
+    "route": "#/incidents/79a656b4-59e2-423d-ba40-c71c650875c8",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/customer-report-resolved-390x844.png",
+    "route": "#/incidents/79a656b4-59e2-423d-ba40-c71c650875c8",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/offline-meter-390x844.png",
+    "route": "#/customer",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "actual heartbeat timeout; software device only",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/operator-overview-1366x768.png",
+    "route": "#/portal",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/administrator-overview-1366x768.png",
+    "route": "#/portal",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/meter-registry-1366x768.png",
+    "route": "#/meters",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/payments-reconciliation-1366x768.png",
+    "route": "#/finance",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/configuration-1366x768.png",
+    "route": "#/configuration",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/audit-history-1366x768.png",
+    "route": "#/audit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/meter-details-phone-390x844.png",
+    "route": "#/meters/CW-9001",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "loaded",
+    "source": "Actual isolated Django/PostgreSQL API and software simulator; synthetic accounts",
+    "overflow": false
+  },
+  {
+    "path": "screenshots/landing-desktop.png",
+    "route": "/",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded; blank credential fields",
+    "source": "Ordinary local application; real local assets; no operational fixture data"
+  },
+  {
+    "path": "screenshots/landing-phone.png",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "loaded; blank credential fields",
+    "source": "Ordinary local application; real local assets; no operational fixture data"
+  },
+  {
+    "path": "screenshots/sign-in-1366.png",
+    "route": "#/signin",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "state": "loaded; blank credential fields",
+    "source": "Ordinary local application; real local assets; no operational fixture data"
+  },
+  {
+    "path": "screenshots/sign-in-390.png",
+    "route": "#/signin",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": "loaded; blank credential fields",
+    "source": "Ordinary local application; real local assets; no operational fixture data"
+  }
+]

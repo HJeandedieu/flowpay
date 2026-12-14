@@ -1,6 +1,6 @@
 # Functional specification implementation
 
-Reference: `FlowPay_Frontend_Functional_Spec (1).md`, supplied 14 December 2026. CashWater branding and the approved blue design are retained. Simulated and connected API modes are clearly distinguished.
+Reference: `FlowPay_Frontend_Functional_Spec (1).md`, supplied 14 December 2026. FlowPay branding and the approved blue design are retained. Normal operation now uses the actual Django API; browser-local fixture mode requires an explicit server opt-in and selection. Backend test payments and OTP remain simulated capabilities.
 
 ## Implemented
 
@@ -44,3 +44,7 @@ An isolated PostgreSQL/Django browser check exercises real authentication, provi
 - Production deployment, authentication storage review, monitoring, accessibility audit and broader browser/device testing remain.
 
 See [README.md](README.md) for connection settings and verification commands.
+
+## Task 1 update
+
+See [implementation summary](../implementation/summary.md). Default browser-local operational fixtures have been replaced by the actual API launch path. FlowPay is the visible name, role navigation is corrected, and the unimplemented language selector has been removed. Legacy wire identifiers remain unchanged. Historical audit findings are preserved in audit/; no backend or simulator correction was made.

@@ -1,6 +1,6 @@
 # Firmware, mobile and portal integration handoff
 
-Status: backend prepared; all three client implementations unavailable on 14 December 2026.
+Status: Django backend and vanilla web portal/customer reference are implemented locally. React Native is owned by a separate developer; integrated ESP firmware/physical acceptance remain pending. See ../MOBILE_HANDOFF.md for the current team starting point.
 
 Use the PC HTTPS base URL described in [deployment](pc-deployment.md). Export the live
 authenticated `/api/v1/schema/`; the schema and [API contracts](../api/portal-v1.md) define
@@ -10,7 +10,7 @@ state from a requested command or a paid receipt.
 
 | Client | Required integration |
 | --- | --- |
-| Mobile | Phone/password and local OTP verification; refresh rotation; claim/manual consented pin; pending approval; summary every 5 seconds; usage/payments; unread notices every 15 seconds; checkout navigation; private incident upload/history/reopening |
+| Mobile | Phone/password and local OTP verification; refresh rotation; claim/manual consented pin; pending approval; summary every 5 seconds; usage/payments; unread notices every 15 seconds; payment/receipt tracking (interactive checkout unavailable); private incident upload/history/reopening |
 | Portal | Branch-scoped metrics/registry/map; claim decisions; incident/technician workflow; commands/holds; grants/exceptions; reports/audit; administrator tariff/rule/alert-policy and device configuration controls |
 | ESP | Separate credential; stable boot/sequence identity; cumulative integer counters and residual volume; 5-second telemetry; durable bounded queue; sequenced grant/command/config receipts persisted before ACK; local cutoff/safety independent of Wi-Fi |
 

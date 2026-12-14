@@ -6,10 +6,10 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 (async()=>{
  const root=path.resolve(__dirname,'..'),output=path.resolve(root,'../.local/workspace-checks');await mkdir(output,{recursive:true});
- const server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:'0'},windowsHide:true});let browser;
+ const server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:'0',FLOWPAY_ENABLE_FIXTURES:'1'},windowsHide:true});let browser;
  try{
   const [chunk]=await once(server.stdout,'data'),base=chunk.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0];
-  browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});await context.addInitScript(()=>localStorage.setItem('cw-config',JSON.stringify({mode:'mock'})));const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const goto=async route=>{await page.goto(base+'/app.html?check='+Date.now()+'#'+route);await page.waitForTimeout(1000)};
   const fill=async(name,value)=>page.locator(`form [name="${name}"]`).fill(value);
   const submit=async name=>{await page.locator(`[data-form="${name}"] button[type="submit"]`).click();await page.waitForTimeout(1000)};

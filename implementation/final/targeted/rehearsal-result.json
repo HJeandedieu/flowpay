@@ -1,0 +1,8 @@
+{
+  "sequence": "SRS 12.2 software sequence in order",
+  "remaining_credit_ml": 4500,
+  "grants": 2,
+  "payment_settlement": "existing authenticated mock provider",
+  "hardware_actions": 0,
+  "physical_acceptance": "UNTESTED"
+}

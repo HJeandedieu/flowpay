@@ -1,0 +1,28 @@
+{
+  "existing_acceptance": {
+    "pass": 39,
+    "fail": 0
+  },
+  "suites": {
+    "Task 1": 12,
+    "Task 2": 8,
+    "Task 3": 11,
+    "Supplement": 2,
+    "Final rehearsal": 8
+  },
+  "storage": {
+    "pass": 6,
+    "fail": 0
+  },
+  "landing": {
+    "pass": 7,
+    "fail": 0
+  },
+  "existing_fixture_suite": "PASS; explicitly enabled isolated fixtures only",
+  "simulator_original_regression": "PASS, one existing test in isolated cluster",
+  "hardware": "UNTESTED, no physical actions",
+  "ordinary_health": "HTTP 200 through frontend :2826 to API :8000",
+  "backend_changed": false,
+  "runtime_services": "isolated test services stopped; ordinary services retained",
+  "browser": "No uncaught page errors; landing also recorded zero console errors/external requests. Expected failure-injection network diagnostics in regression suites are not application faults."
+}

@@ -1,0 +1,38 @@
+{
+  "tests": [
+    {
+      "name": "12.2 register, verify phone and submit installation for approval",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 approve, installation pin, zero-credit cutoff and meter evidence hierarchy",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 simulated purchase, pending money versus applied credit, measured consumption",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 suspected flow anomaly detected from software telemetry",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 technician assignment, work evidence, completion, utility verification and resolution",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 credit exhaustion, cutoff and top-up restore software authorization",
+      "result": "PASS"
+    },
+    {
+      "name": "12.2 offline queue persists across simulator reboot and recovers",
+      "result": "PASS"
+    },
+    {
+      "name": "Final operational pages, desktop/phone layouts and role-aware links",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "screenshots": 24
+}

@@ -13,7 +13,7 @@ def main():
     root = Path(__file__).resolve().parent
     handler = partial(SimpleHTTPRequestHandler, directory=str(root))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"CashWater public preview: http://127.0.0.1:{server.server_port}", flush=True)
+        print(f"FlowPay public preview: http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
